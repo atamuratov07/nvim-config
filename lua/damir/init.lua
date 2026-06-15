@@ -1,0 +1,5 @@
+require("damir.options")
+require("damir.keymaps")
+require("damir.autocmds")
+require("damir.lazy")
+require("damir.cpp")
