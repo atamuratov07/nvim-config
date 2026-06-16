@@ -178,6 +178,32 @@ function M.run_input()
 	compile("input")
 end
 
+function M.insert_template()
+	local buffer = vim.api.nvim_get_current_buf()
+	local lines = vim.api.nvim_buf_get_lines(buffer, 0, -1, false)
+
+	local is_empty = #lines == 1 and lines[1] == ""
+
+	if not is_empty then
+		vim.notify("Current buffer is not empty", vim.log.levels.ERROR)
+		return
+	end
+
+	local template = vim.fn.stdpath("config") .. "/templates/cp_template.cpp"
+
+	if vim.fn.filereadable(template) ~= 1 then
+		vim.notify("C++ template not found: " .. template, vim.log.levels.ERROR)
+		return
+	end
+
+	local template_lines = vim.fn.readfile(template)
+
+	vim.api.nvim_buf_set_lines(buffer, 0, -1, false, template_lines)
+
+	vim.bo[buffer].filetype = "cpp"
+	vim.cmd.normal({ args = { "gg" }, bang = true })
+end
+
 vim.api.nvim_create_user_command("CppCompile", M.compile, {
 	desc = "Compile the current C++ file",
 })
@@ -188,6 +214,10 @@ vim.api.nvim_create_user_command("CppRun", M.run, {
 
 vim.api.nvim_create_user_command("CppRunInput", M.run_input, {
 	desc = "Compile and run C++ using input.txt",
+})
+
+vim.api.nvim_create_user_command("CppTemplate", M.insert_template, {
+	desc = "Insert the competitive-programming C++ template",
 })
 
 local group = vim.api.nvim_create_augroup("damir_cpp", {
