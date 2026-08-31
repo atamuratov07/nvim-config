@@ -15,6 +15,21 @@ return {
 		config = function()
 			local telescope = require("telescope")
 			local builtin = require("telescope.builtin")
+			local actions = require("telescope.actions")
+
+			local function delete_and_open_oil(prompt_bufnr)
+				actions.delete_buffer(prompt_bufnr)
+
+				vim.schedule(function()
+					local listed = vim.tbl_filter(function(b)
+						return vim.bo[b].buflisted and vim.api.nvim_buf_get_name(b) ~= ""
+					end, vim.api.nvim_list_bufs())
+
+					if #listed == 0 then
+						require("oil").open()
+					end
+				end)
+			end
 
 			telescope.setup({
 				extensions = {
@@ -37,7 +52,15 @@ return {
 
 			vim.keymap.set("n", "<leader>sd", builtin.diagnostics, { desc = "Search diagnostics" })
 			vim.keymap.set("n", "<leader>sr", builtin.resume, { desc = "Resume search" })
-			vim.keymap.set("n", "<leader><leader>", builtin.buffers, { desc = "Search buffers" })
+			vim.keymap.set("n", "<leader><leader>", function()
+				builtin.buffers({
+					initial_mode = "normal",
+					attach_mappings = function(_, map)
+						map("n", "dd", delete_and_open_oil)
+						return true
+					end,
+				})
+			end, { desc = "search buffers" })
 
 			vim.keymap.set("n", "/", function()
 				builtin.current_buffer_fuzzy_find(require("telescope.themes").get_dropdown({

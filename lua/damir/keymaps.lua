@@ -3,6 +3,18 @@ local map = vim.keymap.set
 -- Clear search highlighting after using / or ?.
 map("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "Clear search highlight" })
 
+-- Split window vertically
+vim.keymap.set("n", "<leader>v", ":vsplit<CR>", { silent = true, desc = "Split window vertically" })
+
+-- Open vertical terminal split
+vim.keymap.set("n", "<leader>tv", ":vsplit | terminal<CR>", { silent = true, desc = "Open vertical terminal split" })
+
+-- Open horizontal terminal split
+vim.keymap.set("n", "<leader>th", ":split | terminal<CR>", { silent = true, desc = "Open horizontal terminal split" })
+
+-- Easier exit from terminal mode using ESC
+vim.keymap.set("t", "<Esc>", [[<C-\><C-n>]], { silent = true, desc = "Exit from terminal mode" })
+
 -- Move to the split window on the left.
 map("n", "<C-h>", "<C-w><C-h>", { desc = "Move to left window" })
 
