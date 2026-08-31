@@ -14,6 +14,7 @@ return {
 						"jsonls",
 						"tailwindcss",
 						"eslint",
+						"gopls",
 					},
 					automatic_enable = false,
 				},
@@ -139,6 +140,13 @@ return {
 				tailwindcss = {},
 
 				eslint = {},
+
+				gopls = {
+					gopls = {
+						analyses = { unusedparams = true },
+						staticcheck = true,
+					},
+				},
 			}
 
 			for server_name, server_config in pairs(servers) do
