@@ -62,3 +62,14 @@ autocmd("FileType", {
 		})
 	end,
 })
+
+-- Allow normal :w on git's interactive-add hunk-edit temp file
+autocmd({ "BufReadPost", "BufNewFile" }, {
+	pattern = "*addp-hunk-edit.diff",
+	callback = function()
+		vim.bo.buftype = ""
+		vim.bo.readonly = false
+		vim.bo.modifiable = true
+	end,
+	desc = "Allow normal :w on git's interactive-add hunk-edit temp file",
+})
