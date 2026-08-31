@@ -19,6 +19,24 @@ vim.opt.showmode = false
 -- Preserve indentation on visually wrapped lines.
 vim.opt.breakindent = true
 
+-- Enable folding capability
+vim.opt.foldenable = true
+
+-- Set folding method to expression
+vim.opt.foldmethod = "expr"
+
+-- Use Treesitter as the primary folding expression
+vim.opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+
+vim.opt.foldcolumn = "0"
+
+vim.o.foldtext = ""
+
+vim.opt.fillchars:append({ fold = " " })
+
+-- Set the initial fold level (high number means folds are open by default)
+vim.opt.foldlevelstart = 99
+
 -- Save undo history to disk.
 vim.opt.undofile = true
 
@@ -59,6 +77,9 @@ vim.opt.fillchars:append({
 
 -- Highlight the current line.
 vim.opt.cursorline = true
+
+-- Highlight matching brackets
+vim.opt.showmatch = true
 
 -- Keep context lines above and below the cursor.
 vim.opt.scrolloff = 8
